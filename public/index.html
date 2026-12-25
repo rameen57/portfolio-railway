@@ -94,14 +94,14 @@ const projects=[
 {
 "course": "ml",
 "title": "Sentiment analysis research",
-"about": "Research paper: stacking ensembles with TF-IDF on the NusaX dataset, reaching 93.27% peak accuracy.",
+"about": "Research paper: stacking ensembles with TF-IDF on the NusaX dataset, reaching 93.27% peak accuracy. Screenshots and video here show saved outputs from earlier runs.",
 "code": "https://github.com/rameen57/Machine-Learning-Project-5th-sem-",
 "paper": "https://github.com/rameen57/Machine-Learning-Project-5th-sem-/blob/main/research_paper.pdf"
 },
 {
 "course": "cv",
 "title": "Crime scene AI investigator",
-"about": "Team project: violence detection in CCTV and real-world video with deep learning.",
+"about": "Team project: violence detection in CCTV and real-world video with deep learning. Screenshots and video here show saved outputs from earlier runs.",
 "code": "https://github.com/Hamzaviour/Crime_Scene_AI_Investigator"
 },
 {
@@ -145,12 +145,6 @@ const projects=[
 "title": "Portfolio website",
 "about": "An ASP.NET Core MVC portfolio site.",
 "code": "https://github.com/rameen57/SmallWebsite_Portfolio"
-},
-{
-"course": "tribe",
-"title": "EventSphere frontend",
-"about": "A React app for discovering, booking and rating events.",
-"code": "https://github.com/rameen57/EventSphere_Frontend"
 },
 {
 "course": "ccn",
@@ -235,4 +229,10 @@ x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);x.strokeStyle=ink;x.lineWidth=2
 requestAnimationFrame(frame)}
 function place(){id=location.hash.slice(1);if(!S[id])return;const g=document.querySelector("#"+id+" .grid");g.before(stage);cv.setAttribute("aria-label","Animated 3D scene for "+g.parentElement.querySelector("h2").textContent);ry=0}
 addEventListener("hashchange",place);place();requestAnimationFrame(frame)})();
+</script><style>.shots{display:flex;gap:10px;overflow-x:auto;width:100%;scroll-snap-type:x mandatory}.shots:empty{display:none}.shots img,.shots video{height:180px;max-width:100%;flex:none;border:3px solid var(--ink);background:var(--cream);scroll-snap-align:start}</style>
+<script>
+// Put files in media/<project-folder>/ : 1.png to 5.png (or .jpg) and video.mp4
+document.querySelectorAll(".grid[data-course] article").forEach(card=>{const slug=card.querySelector("h3").textContent.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),dir="media/"+slug+"/",strip=document.createElement("div");strip.className="shots";card.querySelector(".links").before(strip);
+const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;strip.append(v);const vs=["video.mp4","video.webm"];v.onerror=()=>{const n=vs.shift();if(vs.length) v.src=dir+vs[0]; else v.remove();};v.src=dir+vs[0];
+for(let i=1;i<=5;i++){const a=document.createElement("a"),im=new Image(),ext=["png","jpg","jpeg"];a.target="_blank";im.alt="Screenshot "+i+" of "+slug;im.onerror=()=>{const e=ext.shift();if(e)im.src=a.href=dir+i+"."+e;else a.remove()};a.append(im);strip.append(a);im.onerror()}});
 </script></body></html>
