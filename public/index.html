@@ -19,6 +19,7 @@ article{color:var(--ink);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--
 footer{text-align:center;padding:24px;background:var(--yellow);color:var(--ink);font-weight:700}
 @media(max-width:760px){.hero{grid-template-columns:1fr;grid-template-rows:auto}.intro,.sim{grid-column:auto;grid-row:auto}}
 .pick{font:700 1rem 'Space Grotesk',sans-serif;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px;max-width:100%;cursor:pointer}.links{display:flex;flex-wrap:wrap;gap:10px}.links .btn{font-size:1.1rem;background:var(--cream);padding:5px 14px}.links .soon{font-size:.85rem}.ch{margin-top:40px}figure{margin:0;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:var(--cream);color:var(--ink);padding:10px}figure img{width:100%}
+.cert{margin:10px 0 16px;max-width:720px;background:var(--card);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:8px}.cert img{display:block;width:100%;height:auto;border:2px solid var(--ink)}.cert figcaption{padding:10px 4px 2px;font-weight:700}
 .stage{display:block;position:relative;height:300px;margin-bottom:24px;background:var(--cream);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}.stage canvas{touch-action:pan-y;cursor:grab}.stage button{position:absolute;right:10px;bottom:10px;font-size:1rem;cursor:pointer}
 </style></head><body>
 <nav><a class="logo" href="#home">RAMEEN</a><a href="#home">Home</a><select class="pick" aria-label="Choose a course"><option value="home">Choose a course ▾</option><option value="abm">Agent-based modeling</option><option value="bda">Big data analytics</option><option value="fyp">Final year project</option><option value="ml">Machine learning</option><option value="cv">Computer vision</option><option value="ccn">Computer communication networks</option><option value="pdc">Parallel and distributed computing</option><option value="krr">Knowledge representation and reasoning</option><option value="nlp">Natural language processing</option><option value="arfa">Arfa Kareem projects</option><option value="codealpha">CodeAlpha internship (India)</option><option value="tribe">Digital Tribe internship (UAE)</option></select></nav>
@@ -32,7 +33,7 @@ footer{text-align:center;padding:24px;background:var(--yellow);color:var(--ink);
 <section id="ml"><h2>Machine learning</h2><div class="grid" data-course="ml"></div></section>
 <section id="cv"><h2>Computer vision</h2><div class="grid" data-course="cv"></div></section>
 <section id="arfa"><h2>Arfa Kareem projects</h2><div class="grid" data-course="arfa"></div></section>
-<section id="codealpha"><h2>CodeAlpha internship (India)</h2><div class="grid" data-course="codealpha"></div></section>
+<section id="codealpha"><h2>CodeAlpha internship (India)</h2><figure class="cert"><img src="media/certificates/codealpha-certificate.jpg" alt="CodeAlpha Python Programming Internship certificate"><figcaption>Python Programming Internship, CodeAlpha: 10 October to 10 November 2025</figcaption></figure><div class="grid" data-course="codealpha"></div></section>
 <section id="tribe"><h2>Digital Tribe internship (UAE)</h2><div class="grid" data-course="tribe"></div></section>
 <section id="ccn"><h2>Computer communication networks</h2><div class="grid" data-course="ccn"></div></section>
 <section id="pdc"><h2>Parallel and distributed computing</h2><div class="grid" data-course="pdc"></div></section>
@@ -115,24 +116,6 @@ const projects=[
 "title": "Book generator",
 "about": "An offline app that recommends and rates books by genre.",
 "code": "https://github.com/rameen57/Book_Generator"
-},
-{
-"course": "codealpha",
-"title": "Hangman game",
-"about": "Task 1: the Hangman word game in Python.",
-"code": "https://github.com/rameen57/CodeAlpha_Hangman_Game"
-},
-{
-"course": "codealpha",
-"title": "Stock portfolio tracker",
-"about": "Task 2: a Python tool for tracking a stock portfolio.",
-"code": "https://github.com/rameen57/CodeAlpha_Stock_Portfolio_Tracker"
-},
-{
-"course": "codealpha",
-"title": "Basic chatbot",
-"about": "A simple chatbot in Python.",
-"code": "https://github.com/rameen57/CodeAlpha_Basic_Chatbot"
 },
 {
 "course": "tribe",
