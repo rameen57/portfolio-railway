@@ -214,5 +214,5 @@ x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);x.strokeStyle=ink;x.lineWidth=2
 requestAnimationFrame(frame)}
 function place(){id=location.hash.slice(1);if(!S[id])return;const g=document.querySelector("#"+id+" .grid");g.before(stage);cv.setAttribute("aria-label","Animated 3D scene for "+g.parentElement.querySelector("h2").textContent);ry=0}
 addEventListener("hashchange",place);place();requestAnimationFrame(frame)})();
-</script><style>.shots{display:flex;gap:10px;overflow-x:auto;width:100%;scroll-snap-type:x mandatory}.shots:empty{display:none}.shots img,.shots video{height:180px;max-width:100%;flex:none;border:3px solid var(--ink);background:var(--cream);scroll-snap-align:start}.shots video{width:320px;object-fit:cover;background:#000}</style>
+</script><style>.shots{display:flex;flex-wrap:wrap;gap:10px;width:100%;overflow:hidden;align-items:flex-start}.shots:empty{display:none}.shots img{display:block;width:160px;height:180px;object-fit:cover;flex:0 0 auto;border:3px solid var(--ink);background:var(--cream)}.shots video{display:block;width:320px;height:180px;flex:0 0 auto;border:3px solid var(--ink);background:#000;object-fit:cover;overflow:hidden}</style>
 </body></html>
