@@ -216,6 +216,6 @@ addEventListener("hashchange",place);place();requestAnimationFrame(frame)})();
 <script>
 // Put files in media/<project-folder>/ : 1.png to 5.png (or .jpg) and video.mp4
 document.querySelectorAll(".grid[data-course] article").forEach(card=>{const slug=card.querySelector("h3").textContent.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),dir="media/"+slug+"/",strip=document.createElement("div");strip.className="shots";card.querySelector(".links").before(strip);
-const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;strip.append(v);const vs=["video.mp4","video.webm"];v.onerror=()=>{const n=vs.shift();if(vs.length) v.src=dir+vs[0]; else v.remove();};v.src=dir+vs[0];
+const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;const vs=["video.mp4","video.webm"];let i=0;const next=()=>{if(i>=vs.length){v.remove();return;}v.src=dir+vs[i++];v.load();};v.onerror=next;strip.append(v);next();
 for(let i=1;i<=5;i++){const a=document.createElement("a"),im=new Image(),ext=["png","jpg","jpeg"];a.target="_blank";im.alt="Screenshot "+i+" of "+slug;im.onerror=()=>{const e=ext.shift();if(e)im.src=a.href=dir+i+"."+e;else a.remove()};a.append(im);strip.append(a);im.onerror()}});
 </script></body></html>
