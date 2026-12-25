@@ -159,7 +159,7 @@ a.innerHTML="<h3></h3><p></p><div class='links'></div>";a.children[0].textConten
 for(const [k,n] of [["code","GitHub link"],["live","Live app"],["paper","Research paper"]]){const u=p[k];if(!u)continue;const l=document.createElement("a");l.className="btn";l.textContent=n;l.href=u;l.target="_blank";l.rel="noopener";a.children[2].append(l)}
 if(!a.querySelector('.shots')){const slug=p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),dir='media/'+slug+'/',strip=document.createElement('div');strip.className='shots';a.querySelector('.links').before(strip);
 const v=document.createElement('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.style.display='none';const vs=['video.mp4','video.webm'];let vi=0;const next=()=>{if(vi>=vs.length){v.remove();return;}v.src=dir+vs[vi++];v.load();};v.onerror=next;v.onloadedmetadata=()=>{v.style.display=''};strip.append(v);next();
-for(let i=1;i<=5;i++){const al=document.createElement('a'),im=new Image(),ext=['png','jpg','jpeg'];al.target='_blank';im.alt='Screenshot '+i+' of '+p.title;im.onerror=()=>{const e=ext.shift();if(e)im.src=al.href=dir+i+'.'+e;else al.remove()};al.append(im);strip.append(al);im.onerror()}}
+for(let i=1;i<=5;i++){const im=new Image(),ext=['png','jpg','jpeg'];im.loading='lazy';im.alt='Screenshot '+i+' of '+p.title;im.onerror=()=>{const e=ext.shift();if(e)im.src=dir+i+'.'+e;else im.remove()};im.onclick=()=>{const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false');};strip.append(im);im.onerror()}}
 document.querySelector('[data-course="'+p.course+'"]').append(a)});
 const ids=["home","ccn","pdc","krr","nlp","abm","bda","fyp","ml","cv","arfa","codealpha","tribe"];
 function show(){const v=ids.includes(location.hash.slice(1))?location.hash.slice(1):"home";
@@ -218,9 +218,17 @@ addEventListener("hashchange",place);place();requestAnimationFrame(frame)})();
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;align-items:start}
 .shots:empty{display:none}
 .shots img,.shots video{display:block;width:100%;border:2px solid #000;background:var(--cream)}
-.shots img{aspect-ratio:4/3;object-fit:cover;object-position:top;height:auto}
+.shots img{height:auto;object-fit:contain;object-position:top;background:#fff;padding:4px;max-height:340px;cursor:zoom-in}
 .shots video{aspect-ratio:16/9;height:auto;background:#000;object-fit:cover}
 .shots a{display:block;min-width:0}
 @media(max-width:640px){.shots{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(27,18,22,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain;background:#fff;border:4px solid #000;box-shadow:10px 10px 0 #000}
+.lb button{position:absolute;top:14px;right:14px;font:400 1.4rem Bangers,Impact,sans-serif;background:var(--yellow);color:var(--ink);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:4px 12px;cursor:pointer}
 </style>
+<div class="lb" id="lb" aria-hidden="true"><button type="button" id="lbClose">CLOSE</button><img id="lbImg" alt=""></div>
+<script>
+(()=>{const lb=document.getElementById('lb'); if(!lb) return; const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.getElementById('lbImg').src='';}; document.getElementById('lbClose').onclick=close; lb.addEventListener('click',e=>{if(e.target===lb) close();}); addEventListener('keydown',e=>{if(e.key==='Escape') close();});})();
+</script>
 </body></html>
