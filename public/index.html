@@ -211,8 +211,7 @@ x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);x.strokeStyle=ink;x.lineWidth=2
 requestAnimationFrame(frame)}
 function place(){id=location.hash.slice(1);if(!S[id])return;const g=document.querySelector("#"+id+" .grid");g.before(stage);cv.setAttribute("aria-label","Animated 3D scene for "+g.parentElement.querySelector("h2").textContent);ry=0}
 addEventListener("hashchange",place);place();requestAnimationFrame(frame)})();
-</script><style>.shots{display:flex;gap:10px;overflow-x:auto;width:100%;scroll-snap-type:x mandatory}.shots:empty{display:none}.shots img,.shots video{height:180px;max-width:100%;flex:none;border:3px solid var(--ink);background:var(--cream);scroll-snap-align:start}</style>
-<script>
+</script><script>
 // Put files in media/<project-folder>/ : 1.png to 5.png (or .jpg) and video.mp4
 document.querySelectorAll(".grid[data-course] article").forEach(card=>{const slug=card.querySelector("h3").textContent.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),dir="media/"+slug+"/",strip=document.createElement("div");strip.className="shots";card.querySelector(".links").before(strip);
 const v=document.createElement("video");v.controls=true;v.preload="metadata";v.onerror=()=>v.remove();strip.append(v);v.src=dir+"video.mp4";
