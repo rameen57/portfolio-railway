@@ -157,9 +157,9 @@ const colors=["#ff48a5","#45e59a","#ff6b35","#ffd43b"];
 projects.forEach((p,i)=>{const a=document.createElement("article");a.style.setProperty("--c",colors[i%4]);
 a.innerHTML="<h3></h3><p></p><div class='links'></div>";a.children[0].textContent=p.title;a.children[1].textContent=p.about;
 for(const [k,n] of [["code","GitHub link"],["live","Live app"],["paper","Research paper"]]){const u=p[k];if(!u)continue;const l=document.createElement("a");l.className="btn";l.textContent=n;l.href=u;l.target="_blank";l.rel="noopener";a.children[2].append(l)}
-const slug=p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),dir='media/'+slug+'/',strip=document.createElement('div');strip.className='shots';a.querySelector('.links').before(strip);
+if(!a.querySelector('.shots')){const slug=p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),dir='media/'+slug+'/',strip=document.createElement('div');strip.className='shots';a.querySelector('.links').before(strip);
 const v=document.createElement('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.style.display='none';const vs=['video.mp4','video.webm'];let vi=0;const next=()=>{if(vi>=vs.length){v.remove();return;}v.src=dir+vs[vi++];v.load();};v.onerror=next;v.onloadedmetadata=()=>{v.style.display=''};strip.append(v);next();
-for(let i=1;i<=5;i++){const al=document.createElement('a'),im=new Image(),ext=['png','jpg','jpeg'];al.target='_blank';im.alt='Screenshot '+i+' of '+p.title;im.onerror=()=>{const e=ext.shift();if(e)im.src=al.href=dir+i+'.'+e;else al.remove()};al.append(im);strip.append(al);im.onerror()}
+for(let i=1;i<=5;i++){const al=document.createElement('a'),im=new Image(),ext=['png','jpg','jpeg'];al.target='_blank';im.alt='Screenshot '+i+' of '+p.title;im.onerror=()=>{const e=ext.shift();if(e)im.src=al.href=dir+i+'.'+e;else al.remove()};al.append(im);strip.append(al);im.onerror()}}
 document.querySelector('[data-course="'+p.course+'"]').append(a)});
 const ids=["home","ccn","pdc","krr","nlp","abm","bda","fyp","ml","cv","arfa","codealpha","tribe"];
 function show(){const v=ids.includes(location.hash.slice(1))?location.hash.slice(1):"home";
